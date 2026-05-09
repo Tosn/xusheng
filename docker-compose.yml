@@ -1,0 +1,22 @@
+# 本地开发可选：启动 MySQL 8
+# 使用：docker compose up -d
+# 默认端口 3306，账号密码与 backend/.env.example 中 DB_* 对应
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: xusheng-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: xusheng
+      MYSQL_USER: xusheng
+      MYSQL_PASSWORD: xusheng
+    ports:
+      - "3306:3306"
+    volumes:
+      - xusheng_mysql_data:/var/lib/mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+volumes:
+  xusheng_mysql_data:
